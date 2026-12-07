@@ -1,0 +1,12 @@
+# PicRand Custom
+
+PicRand Custom 是基于 [PicRand](https://github.com/SANS41478/Picrand) 开发的独立分支，用来在 Windows 上浏览、查找和整理设计素材。
+
+## 下载
+
+- [Windows x64 便携版](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.21/PicRand-Custom-2.77.0-custom.21-win64.zip)
+- [SHA-256 校验文件](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.21/PicRand-Custom-2.77.0-custom.21-win64.zip.sha256)
+- [此版本的对应源码](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.21/PicRand-Custom-2.77.0-custom.21-source.zip)
+- [历史版本](https://github.com/Stardust486/picrand-website/releases)
+
+先解压整个 ZIP，再双击 `Start PicRand.cmd`。Windows 版为未签名的便携试用版。应用遵循 GNU GPL v3 或后续版本，离线模型及第三方许可随包提供。
