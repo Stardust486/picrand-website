@@ -45,6 +45,20 @@
     }));
 
     const sync = document.getElementById("demo-sync");
+    const later = document.getElementById("sample-later");
+    const accept = document.getElementById("sample-accept");
+    function showChoice(title, detail, reset = false) {
+      document.getElementById("sample-heading").textContent = title;
+      document.getElementById("sample-detail").textContent = detail;
+      later.hidden = !reset;
+      accept.textContent = reset ? "更新" : "再试一次";
+      accept.focus({ preventScroll: true });
+    }
+    later.addEventListener("click", () => showChoice("已推迟更新", "本次不下载，下次检查时再提醒。"));
+    accept.addEventListener("click", () => {
+      if (later.hidden) showChoice("发现新版本", "只查版本，不会自动下载大文件。", true);
+      else showChoice("确认后才开始下载", "校验安装包 → 安装到新目录 → 询问是否重启");
+    });
     const preview = sync.closest(".sync-preview");
     const remote = preview.querySelector(".receiving");
     sync.addEventListener("click", () => {
