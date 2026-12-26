@@ -1,8 +1,8 @@
 # PicRand Custom
 
-PicRand Custom 是基于 [PicRand](https://github.com/SANS41478/Picrand) 开发的独立分支，用来在 Windows 上浏览、查找和整理设计素材。
+PicRand Custom 基于原作者 [SANS41478](https://github.com/SANS41478) 的开源项目 [PicRand](https://github.com/SANS41478/Picrand) 改良而来，是独立维护的 Windows 素材管理工具。
 
-[访问 PicRand Custom 官网](https://stardust486.github.io/picrand-website/)
+[访问 PicRand Custom 官网](https://picrandx.pages.dev/) · [备用地址](https://stardust486.github.io/picrand-website/)
 
 ## 下载 .28
 

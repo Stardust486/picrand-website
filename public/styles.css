@@ -825,6 +825,13 @@ kbd {
   color: var(--ink-secondary);
 }
 
+.hero-subline a {
+  color: var(--cobalt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .hero-quick-links {
   display: flex;
   flex-wrap: wrap;
