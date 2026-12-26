@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PicRand Custom — 面向设计师与画师的 Windows 本地素材图库</title>
   <link rel="canonical" href="https://picrandx.pages.dev/">
-  <meta name="description" content="PicRand Custom 是基于 PicRand 开发的独立开源分支（GPL v3+），提供 Windows 免安装便携版：按原文件夹层级瀑布流浏览素材，离线按描述查图，支持 Edge/Chrome 网页存图与 Eagle、Billfish 迁移。">
+  <meta name="description" content="PicRand Custom 是基于 PicRand 开发的独立开源分支（GPL v3+），提供 Windows 免安装便携版：按原文件夹层级瀑布流浏览素材，离线按描述查图，支持 Edge/Chrome 网页图片与视频收藏、网盘整理同步及 Eagle、Billfish 迁移。">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/png" href="./assets/picrand-icon.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=34">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">跳至正文内容</a>
@@ -22,13 +22,14 @@
         </span>
         <span class="brand-stack">
           <span class="brand-name">PicRand Custom</span>
-          <span class="brand-ver mono">v2.77.0-custom.28</span>
+          <span class="brand-ver mono">v2.77.0-custom.34</span>
         </span>
       </a>
 
       <div class="header-pill">
         <nav class="site-nav" id="primary-nav" aria-label="主导航">
           <ul class="nav-list">
+            <li><a href="#updates">新版亮点</a></li>
             <li><a href="#gallery">图库示意</a></li>
             <li><a href="#workflow">核心工作流</a></li>
             <li><a href="#formats">格式与迁移</a></li>
@@ -39,7 +40,7 @@
 
         <a
           class="pill-cta"
-          href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip"
+          href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip"
           aria-label="下载 Windows 版"
         >
           <span class="pill-cta-full">下载 Windows 版</span>
@@ -64,6 +65,7 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="移动端导航">
+        <a href="#updates">新版亮点 · 交互演示</a>
         <a href="#gallery">交互图库示意</a>
         <a href="#workflow">归档 · 检索 · 网页存图</a>
         <a href="#formats">格式支持与迁移</a>
@@ -72,7 +74,7 @@
         <a href="#footer">关于开源分支</a>
         <a
           class="mobile-drawer-cta"
-          href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip"
+          href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip"
         >
           下载 Windows 版（约 390 MiB） →
         </a>
@@ -315,7 +317,7 @@
       <div class="hero-bottom-left">
         <a
           class="bubble-download-btn"
-          href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip"
+          href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip"
         >
           <span class="flower-accent flower-accent--top" aria-hidden="true"></span>
           <span class="flower-accent flower-accent--bot" aria-hidden="true"></span>
@@ -341,9 +343,98 @@
           基于原作者 <a href="https://github.com/SANS41478" target="_blank" rel="noopener noreferrer">SANS41478</a> 的开源项目 <a href="https://github.com/SANS41478/Picrand" target="_blank" rel="noopener noreferrer">PicRand</a> 改良而来。
         </p>
         <div class="hero-quick-links">
-          <a href="#gallery">试试交互示意 ↓</a>
-          <a href="#download">校验与上手步骤</a>
+          <a href="#updates">看看 .34 的新功能 ↓</a>
+          <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip">下载扩展 1.6.0 ↓</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section updates" id="updates" aria-labelledby="updates-title">
+      <div class="container">
+        <div class="updates-head">
+          <div>
+            <span class="section-pill">.28 → .34　/　浏览器扩展 1.6.0</span>
+            <h2 id="updates-title" class="section-title">从网页收进来，换台电脑接着用</h2>
+          </div>
+          <div class="tour-tabs" role="tablist" aria-label="新版功能演示" hidden>
+            <button type="button" role="tab" id="tab-film" aria-controls="show-film" aria-selected="true">视频收藏</button>
+            <button type="button" role="tab" id="tab-folders" aria-controls="show-folders">子文件夹</button>
+            <button type="button" role="tab" id="tab-sync" aria-controls="show-sync">网盘同步</button>
+          </div>
+        </div>
+
+        <article class="tour" role="tabpanel" id="show-film" aria-labelledby="tab-film">
+          <div class="tour-art film-art">
+            <video muted playsinline loop controls preload="none" poster="./assets/samples/orbit.jpg" width="960" height="540"
+              src="./assets/samples/orbit.webm" aria-label="原创短片《蓝色轨道》，蓝色三叶结旋转，金银小球沿轨道公转，时长六秒，无声"></video>
+          </div>
+          <div class="tour-copy">
+            <span class="tour-number mono">01 / Edge · Chrome</span>
+            <h3>看中一段视频，<br>右键就能收藏。</h3>
+            <p>运行 PicRand 并配对扩展后，右键这段短片，选「保存图片或视频到 PicRand」。回到图库，鼠标停在缩略图上就能静音预览。</p>
+            <p>「批量收藏」可以把视频和图片一起存进同一文件夹，附上说明。优先选原片或高清直链，单个视频上限 1 GiB。</p>
+            <a class="tour-link" href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip">下载浏览器扩展 1.6.0 ↓</a>
+            <small>请只保存有权使用的内容。加密或分段视频仅尝试保留封面或链接，预览取决于编码。</small>
+          </div>
+        </article>
+
+        <article class="tour" role="tabpanel" id="show-folders" aria-labelledby="tab-folders">
+          <div class="tour-art">
+            <div class="shelf-preview">
+              <div class="demo-bar"><strong>工作室参考库</strong><span>交互示意</span></div>
+              <div class="shelf-tiles" role="group" aria-label="选择子文件夹查看内容">
+                <button type="button" aria-pressed="true" data-images="ceramic-light,concrete-courtyard,ribbed-glass" data-note="留意窗边的投影">
+                  <img src="./assets/samples/ceramic-light.jpg" alt=""><span>光影参考</span>
+                </button>
+                <button type="button" aria-pressed="false" data-images="indigo-linen,clay-drapery,ribbed-glass" data-note="对比织物和玻璃的质感">
+                  <img src="./assets/samples/indigo-linen.jpg" alt=""><span>材质实验</span>
+                </button>
+                <button type="button" aria-pressed="false" data-images="botanical-riso,gouache-swatches,ink-mountains" data-note="本期海报的配色灵感">
+                  <img src="./assets/samples/botanical-riso.jpg" alt=""><span>色彩灵感</span>
+                </button>
+              </div>
+              <p class="shelf-path" aria-live="polite">光影参考 · 留意窗边的投影</p>
+              <div class="shelf-images">
+                <img src="./assets/samples/ceramic-light.jpg" alt="">
+                <img src="./assets/samples/concrete-courtyard.jpg" alt="">
+                <img src="./assets/samples/ribbed-glass.jpg" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <span class="tour-number mono">02 / 文件夹管理</span>
+            <h3>看封面进目录，<br>拖一拖排好顺序。</h3>
+            <p>试试点不同的文件夹。新版可以从顶栏切换图库，在子文件夹栏新建目录，或右键编辑显示名、颜色和备注。改显示名会保留磁盘原名。</p>
+            <p>长按后拖到另一张卡片边缘是排序，拖到中间再确认，整个目录就会移到对方里面。遇到同名文件夹会停止移动。</p>
+            <small>移入 PicRand 回收站时，原件也会一起移动，仍占空间。可从回收站还原。网盘会同步这些移动。</small>
+          </div>
+        </article>
+
+        <article class="tour" role="tabpanel" id="show-sync" aria-labelledby="tab-sync">
+          <div class="tour-art">
+            <div class="sync-preview">
+              <div class="demo-bar"><strong>Google Drive / 工作室参考库</strong><span>同步示意</span></div>
+              <div class="device-pair">
+                <div class="device"><strong>工作电脑</strong><img src="./assets/samples/botanical-riso.jpg" alt="植物插画">
+                  <span>海报参考</span><span class="rating" aria-label="五星，已收藏">★★★★★　♥</span></div>
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17h34l-9-9M41 31H7l9 9"/>
+                </svg>
+                <div class="device receiving"><strong>笔记本</strong><img src="./assets/samples/botanical-riso.jpg" alt="植物插画">
+                  <span>未加标签</span><span class="rating" aria-label="未评分，未收藏">☆☆☆☆☆　♡</span></div>
+              </div>
+              <button type="button" class="tour-action" id="demo-sync">模拟立即同步</button>
+              <span class="sync-status" role="status">同一张图，两边整理信息不同</span>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <span class="tour-number mono">03 / 网盘整理同步 · 试用</span>
+            <h3>标好的星级，<br>换台电脑也能看。</h3>
+            <p>在两台电脑上添加同一个可写的网盘文件夹，到「设置 → 云端」分别开启同步。除了图片的标签、星级和收藏，子文件夹的显示名、颜色、备注和排序也会同步。</p>
+            <p>可以选每 6 小时同步一次，或点「立即同步」。图片和视频原件由网盘客户端传输，另一端收到后才能读取。</p>
+            <small>演示只在本页运行。实际使用时，请只与信任的人共享图库，整理信息以明文保存在图库内。</small>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -780,7 +871,7 @@
               右键保存单图或支持的 Pinterest 拼贴，默认沿用上次位置。点面板顶部即可切换图库或本地目录。扩展还支持保存链接、拖拽收藏、区域截图、可视范围截图和整页截图。
             </p>
             <p class="wf-note">
-              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Browser-1.5.1.zip">下载 Edge / Chrome 扩展 1.5.1</a>。解压后在扩展管理页打开开发者模式，加载含 manifest.json 的文件夹，按 README.md 配对。升级时覆盖原目录并点「重新加载」。
+              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip">下载 Edge / Chrome 扩展 1.6.0</a>。解压后在扩展管理页打开开发者模式，加载含 manifest.json 的文件夹，按 README.md 配对。升级时覆盖原目录并点「重新加载」。
             </p>
           </div>
 
@@ -894,7 +985,7 @@
             <ul class="ledger-list">
               <li><strong>本地磁盘：</strong>直接添加硬盘、移动硬盘里的任意素材目录</li>
               <li><strong>已挂载路径：</strong>可添加操作系统已挂载的网盘盘符或本地映射路径</li>
-              <li><strong>网盘整理同步（试用）：</strong>在两台 Windows 电脑的「设置 → 云端」选中同一个可写网盘目录，同步标签、星级与收藏</li>
+              <li><strong>网盘整理同步（试用）：</strong>在两台 Windows 电脑的「设置 → 云端」选中同一个可写网盘目录，同步图片标签、星级、收藏和子文件夹的显示名、颜色、备注与顺序</li>
               <li><strong>WebDAV 备份：</strong>可按需备份和恢复图库</li>
             </ul>
             <p class="ledger-caveat">
@@ -912,7 +1003,7 @@
       <div class="container">
         <div class="download-poster">
           <div class="download-primary">
-            <span class="poster-pill mono">RELEASE · v2.77.0-custom.28</span>
+            <span class="poster-pill mono">RELEASE · v2.77.0-custom.34</span>
             <h2 id="download-heading" class="download-title">下载 PicRand Custom</h2>
             <p class="download-sub">
               免费、开源（GNU GPL v3 或后续版本），面向 Windows 10 / 11 x64 的免安装便携压缩包。
@@ -921,13 +1012,13 @@
             <div class="download-cta-row">
               <a
                 class="btn-white-pill"
-                href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip"
+                href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip"
               >
                 <span>下载 Windows 版</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a class="btn-white-pill" href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Browser-1.5.1.zip">
-                <span>下载浏览器扩展 1.5.1</span>
+              <a class="btn-white-pill" href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip">
+                <span>下载浏览器扩展 1.6.0</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -935,7 +1026,7 @@
             <dl class="release-facts">
               <div>
                 <dt>版本号</dt>
-                <dd class="mono">2.77.0-custom.28 · 约 390 MiB</dd>
+                <dd class="mono">2.77.0-custom.34 · 约 390 MiB</dd>
               </div>
               <div>
                 <dt>运行环境</dt>
@@ -952,17 +1043,17 @@
             </dl>
 
             <div class="release-links" aria-label="校验文件、源码与历史版本链接">
-              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip.sha256">
+              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip.sha256">
                 Windows SHA-256
               </a>
-              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Browser-1.5.1.zip.sha256">
+              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip.sha256">
                 扩展 SHA-256
               </a>
-              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-source.zip">
+              <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-source.zip">
                 对应版本源码 ZIP
               </a>
-              <a href="https://github.com/Stardust486/picrand-website/releases/tag/v2.77.0-custom.27">
-                回退至 .27
+              <a href="https://github.com/Stardust486/picrand-website/releases/tag/v2.77.0-custom.28">
+                回退至 .28 + 扩展 1.5.1
               </a>
               <a href="https://github.com/Stardust486/picrand-website/releases" target="_blank" rel="noopener noreferrer">
                 全部版本记录 ↗
@@ -987,14 +1078,14 @@
                 <span class="step-num mono">02</span>
                 <div>
                   <strong>双击 <code class="inline-code inline-code--cobalt">Start PicRand.cmd</code></strong>
-                  <p>通过启动脚本启动 <code class="inline-code inline-code--cobalt">PicRand.exe</code>。点顶部图库名，关闭「多选」，展开「子文件夹」后双击目录即可浏览。</p>
+                  <p>通过启动脚本启动 <code class="inline-code inline-code--cobalt">PicRand.exe</code>。从顶栏切换图库，点击子文件夹封面即可进入。</p>
                 </div>
               </li>
               <li>
                 <span class="step-num mono">03</span>
                 <div>
                   <strong>回退旧版本也用对应启动文件</strong>
-                  <p>先退出当前版本，再将旧版解压到另一个文件夹，用该版本的 <code class="inline-code inline-code--cobalt">Start PicRand.cmd</code> 启动。</p>
+                  <p>先备份图库和设置，按需还原回收站文件夹。退出后将旧版解压到新目录，用旧版的 <code class="inline-code inline-code--cobalt">Start PicRand.cmd</code> 启动。</p>
                 </div>
               </li>
             </ol>
@@ -1004,7 +1095,7 @@
                 <span class="mono">PowerShell SHA-256 校验示例</span>
                 <button type="button" class="copy-btn" id="copy-hash-cmd">复制命令</button>
               </div>
-              <pre class="verify-cmd mono" id="hash-cmd-text">Get-FileHash .\PicRand-Custom-2.77.0-custom.28-win64.zip -Algorithm SHA256</pre>
+              <pre class="verify-cmd mono" id="hash-cmd-text">Get-FileHash .\PicRand-Custom-2.77.0-custom.34-win64.zip -Algorithm SHA256</pre>
             </div>
           </div>
         </div>
@@ -1031,13 +1122,13 @@
         <a href="#gallery">图库示意</a>
         <a href="#workflow">核心工作流</a>
         <a href="#download">下载与上手</a>
-        <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-source.zip">对应源码</a>
+        <a href="https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-source.zip">对应源码</a>
         <a href="https://github.com/Stardust486/picrand-website/releases" target="_blank" rel="noopener noreferrer">版本记录</a>
         <a href="https://github.com/SANS41478/Picrand" target="_blank" rel="noopener noreferrer">原版 PicRand ↗</a>
       </nav>
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=34" defer></script>
 </body>
 </html>

@@ -4,19 +4,21 @@ PicRand Custom 基于原作者 [SANS41478](https://github.com/SANS41478) 的开�
 
 [访问 PicRand Custom 官网](https://picrandx.pages.dev/) · [备用地址](https://stardust486.github.io/picrand-website/)
 
-## 下载 .28
+## 下载 .34
 
-- [Edge / Chrome 网页存图扩展 1.5.1](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Browser-1.5.1.zip) · [扩展 SHA-256](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Browser-1.5.1.zip.sha256)
+- [Edge / Chrome 网页存图扩展 1.6.0](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip) · [扩展 SHA-256](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Browser-1.6.0.zip.sha256)
 
-- [Windows x64 便携版](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip)
-- [SHA-256 校验文件](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-win64.zip.sha256)
-- [此版本的对应源码](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.28/PicRand-Custom-2.77.0-custom.28-source.zip)
-- [回退至 .27](https://github.com/Stardust486/picrand-website/releases/tag/v2.77.0-custom.27) · [历史版本](https://github.com/Stardust486/picrand-website/releases)
+- [Windows x64 便携版](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip)
+- [SHA-256 校验文件](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-win64.zip.sha256)
+- [此版本的对应源码](https://github.com/Stardust486/picrand-website/releases/download/v2.77.0-custom.34/PicRand-Custom-2.77.0-custom.34-source.zip)
+- [回退至 .28 和扩展 1.5.1](https://github.com/Stardust486/picrand-website/releases/tag/v2.77.0-custom.28) · [历史版本](https://github.com/Stardust486/picrand-website/releases)
 
 先解压整个 ZIP，再双击 `Start PicRand.cmd`。Windows 版为未签名的便携试用版。应用遵循 GNU GPL v3 或后续版本，离线模型及第三方许可随包提供。
 
-配合扩展 1.5.1，.28 支持按作品标题新建文件夹、批量挑图和添加说明。扩展默认优先保存高清图，无法获取时回退至预览图。首张保存失败时，.28 会清理本次新建的空目录。解压到固定目录，按扩展包内 README.md 配对。已安装的用户可覆盖原目录后重新加载。
+## [新版功能演示](https://picrandx.pages.dev/#updates)
 
-两台电脑分别添加同一个网盘图库，在「设置 → 云端」开启后，可双向同步标签、星级与收藏。图片原件由网盘同步。
+- 桌面端运行时，配对的扩展可优先收藏有权保存的高清直链视频，支持图文说明、图片与视频混选和整组建文件夹。单个视频最大 1 GiB。分段或受限视频尝试留封面或链接。解压扩展后加载含 manifest.json 的文件夹，按 README.md 配对。升级时覆盖原扩展文件并重新加载。
+- 顶栏切换图库，点子文件夹封面进入。右键编辑显示名、颜色和备注。长按拖到边缘排序，拖到中间确认后移动。支持创建、移入回收站与还原。
+- 两台电脑在「设置 → 云端」开启同一个可写网盘目录，同步图片标签、星级、收藏以及子文件夹显示名、颜色、备注和顺序。原件依赖网盘客户端同步。
 
-回退请先退出 PicRand，另解压旧版到新目录，使用旧版 Start PicRand.cmd 启动。配套的 1.5.0 扩展可在 .27 发布页下载。
+回退前备份图库和设置，按需还原回收站中的文件夹。退出软件，将旧版解压到单独目录，再运行旧版启动脚本。切换版本不会撤销实际的目录移动。

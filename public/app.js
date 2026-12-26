@@ -6,6 +6,58 @@
 (function () {
   "use strict";
 
+// Interactive release tour. All chapters stay readable without JavaScript.
+  const tablist = document.querySelector(".tour-tabs");
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll("[role=tab]")];
+    const clip = document.querySelector(".film-art video");
+    function selectChapter(active) {
+      for (const tab of tabs) {
+        const selected = tab === active;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      }
+      if (clip.closest("[hidden]")) clip.pause();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => selectChapter(tab));
+      tab.addEventListener("keydown", event => {
+        const keys = {ArrowLeft: i-1, ArrowRight: i+1, Home: 0, End: tabs.length-1};
+        if (!Object.hasOwn(keys, event.key)) return;
+        event.preventDefault();
+        const next = tabs[(keys[event.key]+tabs.length)%tabs.length];
+        selectChapter(next);
+        next.focus();
+      });
+    });
+    selectChapter(tabs[0]);
+    tablist.hidden = false;
+
+    const folders = document.querySelectorAll(".shelf-tiles button");
+    const images = document.querySelectorAll(".shelf-images img");
+    folders.forEach(folder => folder.addEventListener("click", () => {
+      folders.forEach(item => item.setAttribute("aria-pressed", String(item === folder)));
+      folder.dataset.images.split(",").forEach((name, i) => {
+        images[i].src = "./assets/samples/" + name + ".jpg";
+      });
+      document.querySelector(".shelf-path").textContent = folder.textContent.trim() + " · " + folder.dataset.note;
+    }));
+
+    const sync = document.getElementById("demo-sync");
+    const preview = sync.closest(".sync-preview");
+    const remote = preview.querySelector(".receiving");
+    sync.addEventListener("click", () => {
+      const done = preview.classList.toggle("is-synced");
+      remote.querySelector("span").textContent = done ? "海报参考" : "未加标签";
+      const stars = remote.querySelector(".rating");
+      stars.textContent = done ? "★★★★★　♥" : "☆☆☆☆☆　♡";
+      stars.setAttribute("aria-label", done ? "五星，已收藏" : "未评分，未收藏");
+      sync.textContent = done ? "重置演示" : "模拟立即同步";
+      preview.querySelector(".sync-status").textContent = done ? "两台电脑的标签、星级与收藏已一致" : "同一张图，两边整理信息不同";
+    });
+  }
+
   function isEditableTarget(el) {
     if (!el) return false;
     const tag = el.tagName;
